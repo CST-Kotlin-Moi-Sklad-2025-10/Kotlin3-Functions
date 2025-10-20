@@ -6,6 +6,10 @@ fun main() {
     check(10 == varArgSum(1, 2, 3, 4))
 }
 
-fun varArgSum(a1: Int, a2: Int, a3: Int): Int {
-    TODO("Implement `varArgSum`")
+fun varArgSum(a1: Int, a2: Int, vararg a3: Int): Int {
+    var sum = a1 + a2
+    for (arg in a3) {
+        sum += arg
+    }
+    return sum
 }
