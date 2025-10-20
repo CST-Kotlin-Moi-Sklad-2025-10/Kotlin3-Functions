@@ -1,7 +1,9 @@
 package ru.otus.homework.homework
 
+import kotlin.system.measureTimeMillis
+
 fun main() {
-    val time = measureTime()
+    val time = measureTime(::longRunningTask)
     println("Measured time: $time ms")
 }
 
@@ -9,6 +11,6 @@ fun longRunningTask() {
     Thread.sleep(1000)
 }
 
-fun measureTime(): Long {
-    TODO("Implement `measureTime`")
+fun measureTime(func: () -> Unit): Long {
+    return measureTimeMillis { func() }
 }

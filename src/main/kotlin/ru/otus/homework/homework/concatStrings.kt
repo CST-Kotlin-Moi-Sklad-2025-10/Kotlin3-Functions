@@ -4,6 +4,6 @@ fun main() {
     check("str1 str2 str3" == concatStrings("str1", "str2", "str3"))
 }
 
-fun concatStrings(vararg strings: String): String {
-    TODO("Implement `concatStrings`")
+fun concatStrings(vararg strings: String, delimiter: Char = ' '): String {
+    return strings.joinToString(separator = delimiter.toString())
 }
